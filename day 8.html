@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>task 1 </h1>
+  <h2>Click the button to change background color</h2>
+  <button onclick="changeColor()">Change Color</button>
+
+  <script>
+    function changeColor() {
+        
+    const colors = ["lightblue", "lightgreen", "lightpink", "lavender", "khaki", "peachpuff"];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      
+      document.body.style.backgroundColor = randomColor;
+    }
+  </script>
+<hr>
+
+
+<h1>task 2 </h1>
+<p id="text">change the text of a para.</p>
+<button onclick="changeText()">Change text</button>
+<script>
+    function changeText() {
+        const para = document.getElementById("text")
+        para.textContent = "this para is changed"; 
+    }
+</script>
+<hr>
+
+<h1>task 3 </h1>
+<p id="toggleBox">box will show</p>
+<button onclick="toggle()"> box</button>
+<script>
+function toggle(){
+  const el = document.getElementById("toggleBox");
+  el.style.display = (el.style.display ==="none") ? "block":"none";
+}
+</script>
+<hr>
+
+
+<h1>task 4 </h1>
+<ul id="myList">
+  <li>First Item</li>
+  <li>Second Item</li>
+</ul>
+
+<button onclick="addItem()">Add Item</button>
+
+<script>
+function addItem() {
+  const li = document.createElement("li");  
+  li.textContent = "New Item";              
+  document.getElementById("myList").appendChild(li); 
+}
+</script>
+<hr>
+
+<h1>task 5 </h1>
+
+<ul id="myList">
+  <li>Apple</li>
+  <li id="banana">Banana</li>
+  <li>Orange</li>
+</ul>
+
+<button onclick="removeItem()">Remove Banana</button>
+
+<script>
+function removeItem() {
+  document.getElementById("banana").remove(); 
+}
+</script>
+<hr>
+
+
+<h1>task 6 </h1>
+
+<p id="myPara">This is a paragraph.</p>
+<button onclick="changeSize()">Change Font Size</button>
+
+<script>
+function changeSize() {
+  document.getElementById("myPara").style.fontSize = "24px"; 
+}
+</script>
+<hr>
+
+<h1>task 7 </h1>
+
+
+<p>First paragraph</p>
+<p>Second paragraph</p>
+<p>Third paragraph</p>
+
+<button onclick="changeColor()">Change Color</button>
+
+<script>
+function changeColor() {
+  const paras = document.querySelectorAll("p"); 
+  paras.forEach(p => {
+    p.style.color = "red","blue","green"; 
+  });
+}
+</script>
+<hr>
+
+<h1>task 8 </h1>
+
+
+<img id="myImg" src="dpg.jpg" alt="Sample Image">
+
+<script>
+const img = document.getElementById("myImg");
+
+img.onmouseover = function() {
+  img.style.border = "3px solid red";
+}
+
+img.onmouseout = function() {
+  img.style.border = "none";
+}
+</script>
+<hr>
+
+<h1>task 9 </h1>
+<button onclick="showAlert()">Click Me</button>
+
+<script>
+function showAlert() {
+  alert("Hello! This is an alert message.");
+}
+</script>
+<hr>
+
+<h1>task 10 </h1>
+<p id="myPara">Hello World!</p>
+<button onclick="toggleText()">Toggle Text</button>
+
+<script>
+function toggleText() {
+  const para = document.getElementById("myPara");
+  para.textContent = (para.textContent === "Hello World!") 
+    ? "Welcome to JavaScript!" 
+    : "Hello World!";
+}
+</script>
+<hr>
+
+<h1>task 11</h1>
+<input type="text" id="username" placeholder="Enter username">
+<button onclick="saveUser()">Save Username</button>
+<button onclick="getUser()">Get Username</button>
+
+<p id="output"></p>
+
+<script>
+function saveUser() {
+  const name = document.getElementById("username").value;
+  localStorage.setItem("username", name);
+  alert("Username saved!");
+}
+
+function getUser() {
+  const storedName = localStorage.getItem("username"); 
+  document.getElementById("output").textContent = storedName 
+    ? "Stored Username: " + storedName 
+    : "No username found!";
+}
+</script>
+<hr>
+
+<h1>task 12</h1>
+
+<button onclick="toggleMode()">Toggle Mode</button>
+
+<script>
+const savedMode = localStorage.getItem("mode");
+document.body.className = savedMode ? savedMode : "light"; 
+
+function toggleMode() {
+  if (document.body.className === "light") {
+    document.body.className = "dark";
+    localStorage.setItem("mode", "dark"); 
+  } else {
+    document.body.className = "light";
+    localStorage.setItem("mode", "light"); 
+  }
+}
+</script>
+<hr>
+
+<h1>task 13</h1>
+
+<h2>Shopping Cart</h2>
+
+<!-- Items -->
+<button onclick="addToCart('Apple')">Add Apple</button>
+<button onclick="addToCart('Banana')">Add Banana</button>
+<button onclick="addToCart('Orange')">Add Orange</button>
+
+<h3>Cart Items:</h3>
+<ul id="cartList"></ul>
+
+<script>
+function addToCart(item) {
+ 
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  cart.push(item); 
+  localStorage.setItem("cart", JSON.stringify(cart)); 
+  displayCart();
+}
+
+function displayCart() {
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  const list = document.getElementById("cartList");
+  list.innerHTML = "";
+  cart.forEach(i => {
+    const li = document.createElement("li");
+    li.textContent = i;
+    list.appendChild(li);
+  });
+}
+displayCart();
+</script>
+<hr>
+
+<h1>task 14 </h1>
+
+<button onclick="login()">Login</button>
+<button onclick="logout()">Logout</button>
+
+<p id="status"></p>
+
+<script>
+
+checkStatus();
+
+function login() {
+  sessionStorage.setItem("loggedIn", "true"); 
+  checkStatus();
+}
+
+function logout() {
+  sessionStorage.removeItem("loggedIn"); 
+  checkStatus();
+}
+
+function checkStatus() {
+  const status = sessionStorage.getItem("loggedIn");
+  document.getElementById("status").textContent = status 
+    ? "User is logged in " 
+    : "User is logged out ";
+}
+</script>
+<hr>
+
+<h1>task 15 </h1>
+
+<h2>Form </h2>
+
+<input type="text" id="name" placeholder="Enter name">
+<input type="email" id="email" placeholder="Enter email">
+
+<script>
+
+document.getElementById("name").value = sessionStorage.getItem("name") || "";
+document.getElementById("email").value = sessionStorage.getItem("email") || "";
+
+document.getElementById("name").addEventListener("input", function() {
+  sessionStorage.setItem("name", this.value);
+});
+
+document.getElementById("email").addEventListener("input", function() {
+  sessionStorage.setItem("email", this.value);
+});
+</script>
+<hr>
+
+
+<h1>task 16 </h1>
+<p id="info"></p>
+
+<script>
+
+const lastPage = localStorage.getItem("lastPage");
+if (lastPage) {
+  document.getElementById("info").textContent = "Last visited page: " + lastPage;
+} else {
+  document.getElementById("info").textContent = "No previous page found.";
+}
+localStorage.setItem("lastPage", document.title);
+</script>
+<hr>
+
+
+<h1>task 17 </h1>
+<button onclick="countClick()">Click Me</button>
+<p id="show"></p>
+
+<script>
+let count = localStorage.getItem("count") || 0;
+document.getElementById("show").textContent = "Count: " + count;
+
+function countClick() {
+  count++; 
+  localStorage.setItem("count", count); 
+  document.getElementById("show").textContent = "Count: " + count;
+}
+</script>
+<hr>
+
+
+<h1>task 18 </h1>
+<input type="text" id="task" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="list"></ul>
+
+<script>
+function addTask() {
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const task = document.getElementById("task").value;
+  if (task) {
+    tasks.push(task);
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+    document.getElementById("task").value = "";
+    showTasks();
+  }
+}
+
+function showTasks() {
+  let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+  tasks.forEach(t => {
+    const li = document.createElement("li");
+    li.textContent = t;
+    list.appendChild(li);
+  });
+}
+showTasks();
+</script>
+<hr>
+
+<h1>task 19 </h1>
+
+<script>
+const user = {
+  name: "Karthi",
+  age: 25,
+  city: "Kovilpatti"
+};
+const jsonString = JSON.stringify(user);
+localStorage.setItem("userData", jsonString);
+const storedData = localStorage.getItem("userData");
+document.write(storedData); 
+</script>
+<hr>
+
+<h1>task 20</h1>
+
+<script>
+const jsonStrings = '{"name":"Karthi","age":25,"city":"Kovilpatti"}';
+
+// Convert JSON string → JS object
+const users = JSON.parse(jsonString);
+document.write("Name: " + user.name + "<br>");
+document.write("Age: " + user.age + "<br>");
+document.write("City: " + user.city);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+</html>
